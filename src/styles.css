@@ -37,7 +37,7 @@ button { color: inherit; }
 .brand-mark span:nth-child(4) { background: #071d38; border-radius: 2px 6px 6px 6px; }
 .main-nav { display: flex; align-items: center; gap: 38px; color: #4c5650; font-size: 15px; font-weight: 600; }
 .main-nav > a:not(.nav-cta):hover { color: var(--green); }
-.nav-cta { min-height: 42px; padding: 0 16px; display: inline-flex; align-items: center; gap: 12px; color: white; background: #123d70; border-radius: 4px; transition: background .2s, transform .2s; }
+.nav-cta { min-height: 42px; padding: 0 16px; display: inline-flex; align-items: center; gap: 12px; color: white; background: #123d70; border: 0; border-radius: 4px; cursor: pointer; transition: background .2s, transform .2s; }
 .nav-cta:hover { background: #0d67a7; }
 .button--dark:hover { background: #0d67a7; transform: translateY(-2px); }
 .arrow-icon { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -153,6 +153,7 @@ h1, h2, h3, p { margin-top: 0; }
 .pricing-popular { position: absolute; top: 22px; right: 20px; color: #526149; font-size: 11px; font-weight: 700; }
 .pricing-card h3 { margin: 28px 0 14px; font-family: var(--heading); font-size: 46px; line-height: 1; letter-spacing: -.03em; }
 .pricing-card h3 span { margin-right: 3px; font-size: 22px; vertical-align: top; }
+.pricing-card h3 small { margin-left: 4px; font-family: "DM Sans", sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0; color: #3d5466; }
 .pricing-card > p { min-height: 66px; margin: 0; color: #5d6f82; font-size: 14px; line-height: 1.7; }
 .pricing-card ul { margin: 17px 0 23px; padding: 17px 0 0; border-top: 1px solid #dfe4d7; list-style: none; }
 .pricing-card li { position: relative; margin-top: 9px; padding-left: 16px; color: #5d685f; font-size: 14px; }
@@ -208,9 +209,10 @@ h1, h2, h3, p { margin-top: 0; }
 .button--lime { color: #071d38; background: #79cdf1; }
 .button--lime:hover { background: #a6dcf5; transform: translateY(-2px); }
 .contact-details { position: relative; padding: 10px 0; }
-.contact-detail { position: relative; z-index: 1; padding-block: 19px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid #65776a; }
-.contact-label { color: #b9c9b8; font-size: 9px; font-weight: 700; letter-spacing: .12em; }
-.contact-detail > a, .contact-detail > span:last-child { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #f5f5ed; font-size: 14px; }
+.contact-detail { position: relative; z-index: 1; padding-block: 19px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid rgb(255 255 255 / 22%); }
+.contact-label { color: #a6dcf5; font-size: 11px; font-weight: 700; letter-spacing: .12em; }
+.contact-detail > a, .contact-detail > span:not(.contact-label) { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #f5f5ed; font-size: 15px; line-height: 1.5; }
+.contact-detail > a:hover { color: #a6dcf5; }
 .contact-detail > a .arrow-icon { opacity: .7; transition: transform .2s; }
 .contact-detail > a:hover .arrow-icon { transform: translateX(4px); }
 .contact-sparkle { position: absolute; right: 0; bottom: -27px; color: #9fb680; font-size: 58px; opacity: .55; }

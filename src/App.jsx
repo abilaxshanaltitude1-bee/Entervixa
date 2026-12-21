@@ -3,98 +3,118 @@ import React, { useState } from "react";
 const testimonials = [
   {
     quote:
-      "Entervixa gave our AI initiatives a clear operating structure. Teams can now find resources, move projects forward, and understand usage from one place.",
-    name: "Maya Chen",
-    role: "Chief Information Officer",
-    initials: "MC",
+      "Having projects and responsibilities organised in one place makes our daily work easier to manage and more efficient.",
+    name: "Arjun Kumar",
+    role: "Business Operations Manager | Nexora Technologies",
+    initials: "AK",
     color: "coral",
   },
   {
     quote:
-      "For the first time, every AI use case has an owner, a model record, and a defined workflow. Adoption feels practical rather than fragmented.",
-    name: "Jordan Lee",
-    role: "Director, Enterprise Technology",
-    initials: "JL",
+      "The platform helps us organise workflows, manage information, and coordinate team activities more effectively.",
+    name: "Daniel Perera",
+    role: "Technology Team Lead | CloudCore Solutions",
+    initials: "DP",
     color: "blue",
   },
   {
     quote:
-      "Entervixa helps us coordinate technical and business teams while keeping the controls our governance process requires.",
-    name: "Amara Okafor",
-    role: "Head of AI Operations",
-    initials: "AO",
+      "Centralised records and activity tracking give us better visibility and make project management easier.",
+    name: "Michael Fernando",
+    role: "Enterprise Administrator | Vertex Digital",
+    initials: "MF",
     color: "yellow",
   },
   {
     quote:
-      "Bringing project ownership and governance into one workspace makes it easier for every team to understand what is moving forward.",
-    name: "Taylor Reed",
-    role: "Enterprise AI Program Lead",
-    initials: "TR",
+      "Having a shared workspace helps our team stay organised, improve coordination, and keep projects moving forward.",
+    name: "Sarah Johnson",
+    role: "Project Manager | Innovexa Systems",
+    initials: "SJ",
     color: "blue",
   },
   {
     quote:
-      "The shared view of initiatives and next steps gives our leadership team a clearer way to support responsible AI adoption.",
-    name: "Morgan Ellis",
-    role: "Director of Digital Strategy",
-    initials: "ME",
+      "The organised approach to managing resources and project information helps us maintain consistent business operations.",
+    name: "Ryan Thomas",
+    role: "IT Operations Manager | Bluewave Technologies",
+    initials: "RT",
     color: "coral",
   },
 ];
 
 const faqs = [
   {
-    question: "Who is Entervixa designed for?",
+    question: "What is Entervixa One?",
     answer:
-      "Entervixa is designed for enterprise IT teams, AI developers, business leaders, and administrators managing internal generative AI initiatives.",
+      "Entervixa One is an enterprise platform for managing projects, resources, knowledge, and workflows in one place.",
   },
   {
-    question: "How does the platform organize AI projects?",
+    question: "Who can use Entervixa One?",
     answer:
-      "Teams can create project records, assign model resources, define ownership, organize prompts and workflows, and retain operational activity in a centralized workspace.",
+      "It is designed for enterprise teams, developers, IT professionals, and business administrators.",
   },
   {
-    question: "Does Entervixa provide model integrations?",
+    question: "What features does the platform offer?",
     answer:
-      "Entervixa is currently focused on management and governance, with model integrations planned as part of the platform roadmap.",
+      "It offers project management, prompt organisation, model configuration records, knowledge management, and usage reporting.",
   },
   {
-    question: "Can access be managed by team or role?",
+    question: "Can teams manage multiple projects?",
     answer:
-      "Yes. The platform is planned for role-based access, team administration, project permissions, and centralized visibility across enterprise workspaces.",
+      "Yes. Teams can create, organise, assign, and track multiple project records.",
   },
   {
-    question: "What technology will Entervixa use?",
+    question: "Does Entervixa One support team management?",
     answer:
-      "The planned implementation architecture uses PHP and Laravel for the application, with SQL for persistent records and management data.",
+      "Yes. It supports user accounts, role-based access, and team responsibilities.",
   },
   {
-    question: "How are subscription plans defined?",
+    question: "Can we organise business documents?",
     answer:
-      "Plans can scale with user accounts, AI projects, and workspace capacity, with enterprise licensing available for multi-team administration and custom requirements.",
+      "Yes. Users can upload and organise documents, reference materials, and knowledge resources.",
+  },
+  {
+    question: "Does the platform provide usage reports?",
+    answer:
+      "Yes. Dashboards provide available project activity, usage records, and administrative information.",
+  },
+  {
+    question: "Does Entervixa One offer flexible pricing?",
+    answer:
+      "Yes. Pricing can be structured around workspace capacity, user accounts, and business requirements.",
+  },
+  {
+    question: "Can access permissions be managed?",
+    answer:
+      "Yes. Administrators can manage user roles and access permissions.",
+  },
+  {
+    question: "How can we contact Entervixa?",
+    answer:
+      "You can contact the Entervixa team through the website enquiry section for further information.",
   },
 ];
 
 const useCases = [
   {
     number: "01",
-    title: "AI project management",
-    text: "Organize enterprise AI initiatives, ownership, milestones, model assignments, and operational records.",
+    title: "Enterprise Project Management",
+    text: "Organise projects, assign responsibilities, manage resources, and track progress from one central workspace.",
     icon: "↗",
     image: "/images/use-cases/ai-project-management.jpg",
   },
   {
     number: "02",
-    title: "Prompt & workflow control",
-    text: "Standardize prompts, reusable workflows, use cases, and AI-generated outputs across business teams.",
+    title: "Prompt & Workflow Management",
+    text: "Organise reusable prompts, manage workflow stages, and maintain AI-generated output records across teams.",
     icon: "◌",
     image: "/images/use-cases/prompt-workflow-control.jpg",
   },
   {
     number: "03",
-    title: "Usage & governance",
-    text: "Review access, consumption, project activity, and administrative records through centralized dashboards.",
+    title: "Usage & Governance Management",
+    text: "Monitor project activity, manage user access, and review usage records through centralised dashboards.",
     icon: "✳",
     image: "/images/use-cases/usage-governance.jpg",
   },
@@ -167,9 +187,9 @@ function App() {
             <a href="#use-cases" onClick={closeMenu}>Use cases</a>
             <a href="#pricing" onClick={closeMenu}>Pricing</a>
             <a href="#stories" onClick={closeMenu}>Stories</a>
-            <a className="nav-cta" href="#contact" onClick={closeMenu}>
-              Let&apos;s talk <ArrowIcon />
-            </a>
+            <button className="nav-cta" type="button" onClick={closeMenu}>
+              Enter Cognix <ArrowIcon />
+            </button>
           </nav>
         </div>
       </header>
@@ -178,7 +198,7 @@ function App() {
         <section className="hero section-wrap">
           <div className="hero-copy">
             <div className="eyebrow"><span className="eyebrow-dot" /> Enterprise generative AI, organized</div>
-            <h1>Build AI.<br /><span>Control the future.</span></h1>
+            <h1>Powering the Next<br /><span>Era of Business.</span></h1>
             <p className="hero-description">
               Manage AI projects, model resources, knowledge, access, and workflows
               from one secure enterprise workspace.
@@ -216,7 +236,7 @@ function App() {
           <div className="live-demo-heading">
             <div>
               <div className="section-kicker"><span>02</span> See Entervixa in action</div>
-              <h2>A clear view of your<br /><span>AI workspace.</span></h2>
+              <h2>Explore the<br /><span>Platform.</span></h2>
             </div>
             <p>
               Watch the platform workflow, from project setup and resource management
@@ -243,48 +263,29 @@ function App() {
           <div className="section-kicker"><span>01</span> A bit about us</div>
           <div className="about-grid">
             <div className="about-content">
-              <h2>One workspace.<br /><span>Every AI initiative.</span></h2>
+              <h2>Our Journey<br /><span>Towards Progress.</span></h2>
               <div className="about-copy">
                 <p>
-                  Entervixa gives enterprise teams a structured way to organize
-                  generative AI adoption across projects, models, knowledge, and users.
-                </p>
-                <p>
-                  Replace disconnected tools and informal processes with clear ownership,
-                  reusable workflows, usage visibility, and accountable governance.
+                  Entervixa helps businesses simplify operations, improve productivity,
+                  and work smarter through Entervixa One. Founded by{" "}
+                  <strong>Suthakaran Ilakkiya</strong> in <strong>2024</strong>, the
+                  company focuses on delivering practical business solutions.
                 </p>
                 <a className="underlined-link" href="#contact">Talk to our team <ArrowIcon /></a>
               </div>
             </div>
             <img className="about-image" src="/images/about.jpg" alt="A team collaborating around a conference table" />
           </div>
-          <div className="values-grid">
-            <article className="value-card value-card--sage">
-              <span className="value-symbol">✳</span>
-              <span className="value-number">01 / Listen first</span>
-              <h3>See the whole picture.</h3>
-              <p>Bring projects, resources, teams, and AI activity into one operational view.</p>
-            </article>
-            <article className="value-card value-card--peach">
-              <span className="value-symbol">↗</span>
-              <span className="value-number">02 / Find the signal</span>
-              <h3>Make governance practical.</h3>
-              <p>Define ownership and access while keeping every initiative visible and consistent.</p>
-            </article>
-            <article className="value-card value-card--lavender">
-              <span className="value-symbol">◌</span>
-              <span className="value-number">03 / Move together</span>
-              <h3>Turn AI into momentum.</h3>
-              <p>Move use cases from idea to repeatable workflow with clear next steps.</p>
-            </article>
-          </div>
         </section>
 
         <section className="use-cases-section section-wrap section-pad" id="use-cases">
-          <div className="section-kicker"><span>03</span> Ways we can help</div>
+          <div className="section-kicker"><span>03</span> HOW WE HELP</div>
           <div className="use-cases-heading">
-            <h2>What can we move<br /><span>forward together?</span></h2>
-            <p>Choose a starting point, or bring us a challenge that doesn’t fit neatly into a box.</p>
+            <h2>Everything Your Business<br /><span>Needs to Move Forward.</span></h2>
+            <p>
+              Explore practical solutions that help enterprise teams organise projects,
+              manage resources, and coordinate workflows more effectively.
+            </p>
           </div>
           <div className="use-cases-grid">
             {useCases.map((item) => (
@@ -304,49 +305,55 @@ function App() {
 
         <section className="pricing-section section-pad" id="pricing">
           <div className="section-wrap">
-            <div className="section-kicker section-kicker--light"><span>04</span> Simple, flexible pricing</div>
+            <div className="section-kicker section-kicker--light"><span>04</span> PRICING PLANS</div>
             <div className="pricing-heading">
-              <h2>Choose the support<br /><span>that fits your next step.</span></h2>
-              <p>Clear starting points, shaped around the outcome you need.</p>
+              <h2>Plans That Grow<br /><span>With Your Business.</span></h2>
+              <p>
+                Simple and flexible pricing to help your team manage projects,
+                organise resources, and streamline workflows.
+              </p>
             </div>
             <div className="pricing-grid">
               <article className="pricing-card">
-                <span className="pricing-label">Standard</span>
-                <h3><span>$</span>450</h3>
-                <p>Essential strategy support for focused challenges and clear, practical next steps.</p>
+                <span className="pricing-label">Starter</span>
+                <h3><span>$</span>29<small>/month</small></h3>
                 <ul>
-                  <li>90-minute strategy session</li>
-                  <li>Pre-session insight review</li>
-                  <li>Priorities and action map</li>
-                  <li>Written recommendations</li>
-                  <li>One follow-up check-in</li>
+                  <li>1 Workspace</li>
+                  <li>3 Users</li>
+                  <li>Basic Project Management</li>
+                  <li>Prompt Organisation</li>
+                  <li>Workflow Management</li>
+                  <li>Basic Reports</li>
+                  <li>Email Support</li>
                 </ul>
                 <a className="pricing-link" href="#contact">Book a session <ArrowIcon /></a>
               </article>
               <article className="pricing-card pricing-card--featured">
-                <span className="pricing-label">Premium</span>
+                <span className="pricing-label">Professional</span>
                 <span className="pricing-popular">Most popular</span>
-                <h3>Custom</h3>
-                <p>A tailored strategic engagement for teams ready to turn direction into measurable momentum.</p>
+                <h3><span>$</span>79<small>/month</small></h3>
                 <ul>
-                  <li>Discovery and team workshops</li>
-                  <li>A focused strategy and roadmap</li>
-                  <li>Hands-on implementation support</li>
-                  <li>Leadership alignment session</li>
-                  <li>Progress review and next steps</li>
+                  <li>5 Workspaces</li>
+                  <li>15 Users</li>
+                  <li>Advanced Project Management</li>
+                  <li>Model Configuration Records</li>
+                  <li>Knowledge Management</li>
+                  <li>Usage Reports</li>
+                  <li>Priority Support</li>
                 </ul>
                 <a className="pricing-link" href="#contact">Discuss a project <ArrowIcon /></a>
               </article>
               <article className="pricing-card">
-                <span className="pricing-label">Enterprise</span>
-                <h3>Custom</h3>
-                <p>Ongoing advisory support and deeper partnership for complex growth and change.</p>
+                <span className="pricing-label">Custom Plan</span>
+                <h3>Contact Us</h3>
                 <ul>
-                  <li>Regular leadership sessions</li>
-                  <li>Strategy and decision support</li>
-                  <li>Dedicated enterprise support</li>
-                  <li>Cross-team operating guidance</li>
-                  <li>Ongoing progress reviews</li>
+                  <li>Flexible User Limits</li>
+                  <li>Custom Workspaces</li>
+                  <li>Tailored Features</li>
+                  <li>Advanced Reporting</li>
+                  <li>Multi-Team Management</li>
+                  <li>Custom Access Controls</li>
+                  <li>Dedicated Assistance</li>
                 </ul>
                 <a className="pricing-link" href="#contact">Explore partnership <ArrowIcon /></a>
               </article>
@@ -357,9 +364,9 @@ function App() {
         <section className="testimonial-section" id="stories">
           <div className="testimonial-inner section-wrap">
             <div className="testimonial-intro">
-              <div className="section-kicker section-kicker--light"><span>05</span> Customer perspectives</div>
-              <h2>Enterprise AI<br />managed <span>together.</span></h2>
-              <p>A product vision shaped around the needs of modern technology and business teams.</p>
+              <div className="section-kicker section-kicker--light"><span>05</span> CLIENT TESTIMONIALS</div>
+              <h2>Experiences That<br /><span>Build Trust.</span></h2>
+              <p>See how better project management and organised workflows support business teams.</p>
               <div className="carousel-controls">
                 <button type="button" className="carousel-arrow" aria-label="Previous testimonial" onClick={() => changeTestimonial(-1)}>
                   <ArrowIcon direction="left" />
@@ -402,11 +409,11 @@ function App() {
         </section>
 
         <section className="faq-section section-wrap section-pad" id="faq">
-          <div className="section-kicker"><span>06</span> A few good questions</div>
+          <div className="section-kicker"><span>06</span> FREQUENTLY ASKED QUESTIONS</div>
           <div className="faq-grid">
             <div className="faq-heading">
-              <h2>Planning for<br /><span>enterprise AI?</span></h2>
-              <p>Here are a few useful answers about the Entervixa platform and approach.</p>
+              <h2>Everything You<br /><span>Need to Know.</span></h2>
+              <p>Everything starts with clarity. Find the information you need to move forward.</p>
               <a className="underlined-link" href="#contact">Ask our team <ArrowIcon /></a>
             </div>
             <div className="faq-list">
@@ -439,8 +446,20 @@ function App() {
           <div className="contact-inner section-wrap">
             <div className="contact-copy">
               <div className="section-kicker section-kicker--light"><span>07</span> Start a conversation</div>
-              <h2>Build your AI program<br /><span>with confidence.</span></h2>
-              <p>Tell us about your teams, AI priorities, governance needs, or platform requirements.</p>
+              <h2>Start Your Journey<br /><span>With Us.</span></h2>
+              <p>Start a conversation with our team and discover solutions for your business needs.</p>
+              <div className="contact-details">
+                <div className="contact-detail">
+                  <span className="contact-label">US — ENTERVIXA LLC</span>
+                  <span>1401 McKinney Street, Suite 900, Houston, TX 77010, United States.</span>
+                  <a href="tel:+17135550129">+1 713-555-0129</a>
+                </div>
+                <div className="contact-detail">
+                  <span className="contact-label">SRI LANKA — ENTERVIXA (PVT) LTD</span>
+                  <span>No. 73, 2nd Floor, Bazar Street, Akkaraipattu, Sri Lanka.</span>
+                  <a href="tel:+94672275831">+94 67 227 5831</a>
+                </div>
+              </div>
             </div>
             <form className="contact-form" onSubmit={submitContactForm}>
               <div className="form-row">
@@ -457,10 +476,10 @@ function App() {
                 <span>What would you like to explore?</span>
                 <select name="service" required defaultValue="">
                   <option value="" disabled>Select a use case</option>
-                  <option>AI project management</option>
-                  <option>Prompt &amp; workflow control</option>
-                  <option>Usage &amp; governance</option>
-                  <option>Enterprise licensing</option>
+                  <option>Enterprise Project Management</option>
+                  <option>Prompt &amp; Workflow Management</option>
+                  <option>Usage &amp; Governance Management</option>
+                  <option>Custom Plan</option>
                 </select>
               </label>
               <label>
@@ -480,7 +499,7 @@ function App() {
         <div className="footer-main section-wrap">
           <div className="footer-brand">
             <Brand light />
-            <p>Manage AI projects, resources, and governance with clarity across your enterprise.</p>
+            <p>Entervixa One helps businesses organise their work, improve teamwork, and manage daily activities more easily in one place.</p>
             <a className="footer-home-link" href="#home">Enterprise AI management</a>
           </div>
           <div className="footer-link-group">
