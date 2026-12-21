@@ -151,7 +151,7 @@ function App() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [formStatus, setFormStatus] = useState("");
+  const [formStatus, setFormStatus] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const changeTestimonial = (step) => {
@@ -165,8 +165,15 @@ function App() {
   const submitContactForm = async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
+    const recaptchaToken = window.grecaptcha?.getResponse?.();
+
+    if (!recaptchaToken) {
+      setFormStatus({ type: "error", text: "Please complete the reCAPTCHA verification." });
+      return;
+    }
+
     setIsSubmitting(true);
-    setFormStatus("");
+    setFormStatus(null);
 
     try {
       const response = await fetch("https://formspree.io/f/xljnpwvb", {
@@ -178,17 +185,21 @@ function App() {
       });
 
       if (response.ok) {
-        setFormStatus("Thank you! Your message has been sent.");
+        setFormStatus({ type: "success", text: "Thank you! Your message has been sent." });
         form.reset();
+        window.grecaptcha?.reset?.();
       } else {
         const data = await response.json().catch(() => null);
-        setFormStatus(
-          data?.errors?.[0]?.message ||
-            "Something went wrong. Please try again.",
-        );
+        setFormStatus({
+          type: "error",
+          text: data?.errors?.[0]?.message || "Something went wrong. Please try again.",
+        });
       }
     } catch {
-      setFormStatus("Network error. Please check your connection and try again.");
+      setFormStatus({
+        type: "error",
+        text: "Network error. Please check your connection and try again.",
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -518,7 +529,17 @@ function App() {
                 <span>Tell us a little more</span>
                 <textarea name="message" rows="4" placeholder="A few details about your challenge or idea..." required />
               </label>
-              {formStatus && <p className="form-status" role="status">{formStatus}</p>}
+              <div className="recaptcha-wrap">
+                <div
+                  className="g-recaptcha"
+                  data-sitekey="6Lf1WU0uAAAAAHIFmP3S281zmnIj4EFiQAVUJ_aT"
+                />
+              </div>
+              {formStatus && (
+                <p className={`form-status form-status--${formStatus.type}`} role="status">
+                  {formStatus.text}
+                </p>
+              )}
               <button className="button button--lime contact-submit" type="submit" disabled={isSubmitting}>
                 {isSubmitting ? "Sending..." : "Send message"} <ArrowIcon />
               </button>
