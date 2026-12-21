@@ -152,6 +152,7 @@ function App() {
   const [openFaq, setOpenFaq] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [formStatus, setFormStatus] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const changeTestimonial = (step) => {
     setActiveTestimonial(
@@ -161,10 +162,36 @@ function App() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  const submitContactForm = (event) => {
+  const submitContactForm = async (event) => {
     event.preventDefault();
-    setFormStatus("Thank you — your message is ready to send.");
-    event.currentTarget.reset();
+    const form = event.currentTarget;
+    setIsSubmitting(true);
+    setFormStatus("");
+
+    try {
+      const response = await fetch("https://formspree.io/f/xljnpwvb", {
+        method: "POST",
+        body: new FormData(form),
+        headers: {
+          Accept: "application/json",
+        },
+      });
+
+      if (response.ok) {
+        setFormStatus("Thank you! Your message has been sent.");
+        form.reset();
+      } else {
+        const data = await response.json().catch(() => null);
+        setFormStatus(
+          data?.errors?.[0]?.message ||
+            "Something went wrong. Please try again.",
+        );
+      }
+    } catch {
+      setFormStatus("Network error. Please check your connection and try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -461,7 +488,12 @@ function App() {
                 </div>
               </div>
             </div>
-            <form className="contact-form" onSubmit={submitContactForm}>
+            <form
+              className="contact-form"
+              action="https://formspree.io/f/xljnpwvb"
+              method="POST"
+              onSubmit={submitContactForm}
+            >
               <div className="form-row">
                 <label>
                   <span>Name</span>
@@ -487,8 +519,8 @@ function App() {
                 <textarea name="message" rows="4" placeholder="A few details about your challenge or idea..." required />
               </label>
               {formStatus && <p className="form-status" role="status">{formStatus}</p>}
-              <button className="button button--lime contact-submit" type="submit">
-                Send message <ArrowIcon />
+              <button className="button button--lime contact-submit" type="submit" disabled={isSubmitting}>
+                {isSubmitting ? "Sending..." : "Send message"} <ArrowIcon />
               </button>
             </form>
           </div>
