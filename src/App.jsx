@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { useForm, ValidationError } from "@formspree/react";
 
 const testimonials = [
   {
@@ -147,12 +148,169 @@ function Brand({ light = false }) {
   );
 }
 
+function ContactForm() {
+  const [state, handleSubmit] = useForm("xljnpwvb");
+  const [captchaError, setCaptchaError] = useState("");
+  const formRef = useRef(null);
+  const recaptchaRef = useRef(null);
+  const widgetIdRef = useRef(null);
+
+  useEffect(() => {
+    const renderCaptcha = () => {
+      if (
+        recaptchaRef.current &&
+        widgetIdRef.current === null &&
+        window.grecaptcha?.render
+      ) {
+        widgetIdRef.current = window.grecaptcha.render(recaptchaRef.current, {
+          sitekey: "6Lf1WU0uAAAAAHIFmP3S281zmnIj4EFiQAVUJ_aT",
+        });
+        return true;
+      }
+      return false;
+    };
+
+    if (renderCaptcha()) return undefined;
+    const timer = window.setInterval(() => {
+      if (renderCaptcha()) window.clearInterval(timer);
+    }, 300);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    if (state.succeeded) {
+      formRef.current?.reset();
+      if (widgetIdRef.current !== null) {
+        try {
+          window.grecaptcha?.reset?.(widgetIdRef.current);
+        } catch {
+          // ignore if widget is not mounted
+        }
+      }
+      setCaptchaError("");
+    }
+  }, [state.succeeded]);
+
+  const onSubmit = async (event) => {
+    event.preventDefault();
+
+    if (widgetIdRef.current !== null && window.grecaptcha?.getResponse) {
+      let recaptchaToken = "";
+      try {
+        recaptchaToken = window.grecaptcha.getResponse(widgetIdRef.current);
+      } catch {
+        recaptchaToken = "";
+      }
+
+      if (!recaptchaToken) {
+        setCaptchaError("Please complete the reCAPTCHA verification.");
+        return;
+      }
+    }
+
+    setCaptchaError("");
+    await handleSubmit(event);
+  };
+
+  return (
+    <form ref={formRef} className="contact-form" onSubmit={onSubmit}>
+      <div className="form-row">
+        <label>
+          <span>Name</span>
+          <input type="text" name="name" placeholder="Your name" required />
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" placeholder="you@company.com" required />
+          <ValidationError className="field-error" prefix="Email" field="email" errors={state.errors} />
+        </label>
+      </div>
+      <label>
+        <span>What would you like to explore?</span>
+        <select name="service" required defaultValue="">
+          <option value="" disabled>Select a use case</option>
+          <option>Enterprise Project Management</option>
+          <option>Prompt &amp; Workflow Management</option>
+          <option>Usage &amp; Governance Management</option>
+          <option>Custom Plan</option>
+        </select>
+      </label>
+      <label>
+        <span>Tell us a little more</span>
+        <textarea name="message" rows="4" placeholder="A few details about your challenge or idea..." required />
+        <ValidationError className="field-error" prefix="Message" field="message" errors={state.errors} />
+      </label>
+      <div className="recaptcha-wrap">
+        <div ref={recaptchaRef} />
+      </div>
+      {captchaError && (
+        <p className="form-status form-status--error" role="status">
+          {captchaError}
+        </p>
+      )}
+      <ValidationError className="form-status form-status--error" errors={state.errors} />
+      {state.succeeded && (
+        <p className="form-status form-status--success" role="status">
+          Thank you! Your message has been sent.
+        </p>
+      )}
+      <button className="button button--lime contact-submit" type="submit" disabled={state.submitting}>
+        {state.submitting ? "Sending..." : "Send message"} <ArrowIcon />
+      </button>
+    </form>
+  );
+}
+
+function NewsletterSection() {
+  const [state, handleSubmit] = useForm("moewpajr");
+  const formRef = useRef(null);
+
+  useEffect(() => {
+    if (state.succeeded) {
+      formRef.current?.reset();
+    }
+  }, [state.succeeded]);
+
+  return (
+    <section className="newsletter-section" id="newsletter" aria-label="Newsletter signup">
+      <div className="newsletter-inner section-wrap">
+        <div className="newsletter-copy">
+          <div className="section-kicker section-kicker--light"><span>08</span> Newsletter</div>
+          <h2>Stay updated with <span>Entervixa.</span></h2>
+          <p>Receive product updates, platform releases, and enterprise insights straight to your inbox.</p>
+        </div>
+        <form ref={formRef} className="newsletter-form" onSubmit={handleSubmit}>
+          <div className="newsletter-input-row">
+            <label className="sr-only" htmlFor="newsletter-email">Email address</label>
+            <input
+              id="newsletter-email"
+              type="email"
+              name="email"
+              placeholder="Enter your work email"
+              required
+            />
+            <button className="button button--lime newsletter-submit" type="submit" disabled={state.submitting}>
+              {state.submitting ? "Subscribing..." : "Subscribe"} <ArrowIcon />
+            </button>
+          </div>
+          <ValidationError className="newsletter-status newsletter-status--error" prefix="Email" field="email" errors={state.errors} />
+          <ValidationError className="newsletter-status newsletter-status--error" errors={state.errors} />
+          {state.succeeded && (
+            <p className="newsletter-status newsletter-status--success" role="status">
+              Thank you for subscribing!
+            </p>
+          )}
+        </form>
+      </div>
+    </section>
+  );
+}
+
 function App() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [formStatus, setFormStatus] = useState(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const changeTestimonial = (step) => {
     setActiveTestimonial(
@@ -161,49 +319,6 @@ function App() {
   };
 
   const closeMenu = () => setMenuOpen(false);
-
-  const submitContactForm = async (event) => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const recaptchaToken = window.grecaptcha?.getResponse?.();
-
-    if (!recaptchaToken) {
-      setFormStatus({ type: "error", text: "Please complete the reCAPTCHA verification." });
-      return;
-    }
-
-    setIsSubmitting(true);
-    setFormStatus(null);
-
-    try {
-      const response = await fetch("https://formspree.io/f/xljnpwvb", {
-        method: "POST",
-        body: new FormData(form),
-        headers: {
-          Accept: "application/json",
-        },
-      });
-
-      if (response.ok) {
-        setFormStatus({ type: "success", text: "Thank you! Your message has been sent." });
-        form.reset();
-        window.grecaptcha?.reset?.();
-      } else {
-        const data = await response.json().catch(() => null);
-        setFormStatus({
-          type: "error",
-          text: data?.errors?.[0]?.message || "Something went wrong. Please try again.",
-        });
-      }
-    } catch {
-      setFormStatus({
-        type: "error",
-        text: "Network error. Please check your connection and try again.",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
 
   return (
     <>
@@ -364,7 +479,14 @@ function App() {
                   <li>Basic Reports</li>
                   <li>Email Support</li>
                 </ul>
-                <a className="pricing-link" href="#contact">Book a session <ArrowIcon /></a>
+                <a
+                  className="pricing-link"
+                  href="https://buy.stripe.com/test_00w4gAbNK3Sd5N1fEp4F200"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Get started <ArrowIcon />
+                </a>
               </article>
               <article className="pricing-card pricing-card--featured">
                 <span className="pricing-label">Professional</span>
@@ -379,7 +501,14 @@ function App() {
                   <li>Usage Reports</li>
                   <li>Priority Support</li>
                 </ul>
-                <a className="pricing-link" href="#contact">Discuss a project <ArrowIcon /></a>
+                <a
+                  className="pricing-link"
+                  href="https://buy.stripe.com/test_dRm8wQ6tq1K56R5bo94F201"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Get started <ArrowIcon />
+                </a>
               </article>
               <article className="pricing-card">
                 <span className="pricing-label">Custom Plan</span>
@@ -393,7 +522,7 @@ function App() {
                   <li>Custom Access Controls</li>
                   <li>Dedicated Assistance</li>
                 </ul>
-                <a className="pricing-link" href="#contact">Explore partnership <ArrowIcon /></a>
+                <a className="pricing-link" href="#contact">Contact us <ArrowIcon /></a>
               </article>
             </div>
           </div>
@@ -445,6 +574,8 @@ function App() {
             </div>
           </div>
         </section>
+
+        <NewsletterSection />
 
         <section className="faq-section section-wrap section-pad" id="faq">
           <div className="section-kicker"><span>06</span> FREQUENTLY ASKED QUESTIONS</div>
@@ -499,51 +630,7 @@ function App() {
                 </div>
               </div>
             </div>
-            <form
-              className="contact-form"
-              action="https://formspree.io/f/xljnpwvb"
-              method="POST"
-              onSubmit={submitContactForm}
-            >
-              <div className="form-row">
-                <label>
-                  <span>Name</span>
-                  <input type="text" name="name" placeholder="Your name" required />
-                </label>
-                <label>
-                  <span>Email</span>
-                  <input type="email" name="email" placeholder="you@company.com" required />
-                </label>
-              </div>
-              <label>
-                <span>What would you like to explore?</span>
-                <select name="service" required defaultValue="">
-                  <option value="" disabled>Select a use case</option>
-                  <option>Enterprise Project Management</option>
-                  <option>Prompt &amp; Workflow Management</option>
-                  <option>Usage &amp; Governance Management</option>
-                  <option>Custom Plan</option>
-                </select>
-              </label>
-              <label>
-                <span>Tell us a little more</span>
-                <textarea name="message" rows="4" placeholder="A few details about your challenge or idea..." required />
-              </label>
-              <div className="recaptcha-wrap">
-                <div
-                  className="g-recaptcha"
-                  data-sitekey="6Lf1WU0uAAAAAHIFmP3S281zmnIj4EFiQAVUJ_aT"
-                />
-              </div>
-              {formStatus && (
-                <p className={`form-status form-status--${formStatus.type}`} role="status">
-                  {formStatus.text}
-                </p>
-              )}
-              <button className="button button--lime contact-submit" type="submit" disabled={isSubmitting}>
-                {isSubmitting ? "Sending..." : "Send message"} <ArrowIcon />
-              </button>
-            </form>
+            <ContactForm />
           </div>
         </section>
       </main>
